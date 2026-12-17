@@ -40,7 +40,7 @@
             </td>
             <td>
                 <button class="btn btn-success"
-                (click)="editEmployee()">
+                (click)="editEmployee(employee)">
                     <i class="bi bi-pencil-square"></i>
                 </button>
             </td>
@@ -56,7 +56,10 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Hozzáadás</h5>
+                <h5 class="modal-title">
+                    {{ isAddMode ? 'Hozzáadás' : 'Módosítás' }}
+                    
+                </h5>
                 <button type="button" class="btn-close" 
                 data-bs-dismiss="modal" aria-label="Close"
                 (click)="hiddeModal()"></button>
@@ -66,6 +69,13 @@
 
                 <form [formGroup]="employeeForm" (ngSubmit)="save()"
                 id="employeeForm">
+                    @if(!isAddMode) {
+                        <div>
+                            <label for="id" class="form-label">Id</label>
+                            <input type="text" formControlName="id" 
+                            class="form-control" id="id" readonly value="{{ editingId }}">
+                        </div>
+                    }
                     <div>
                         <label for="name" class="form-label">Név</label>
                         <input type="text" formControlName="name"

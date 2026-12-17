@@ -18,8 +18,8 @@ export class EmployeeService {
         return this.http.post(this.url, employee)
     }
 
-    update(employee: any) {
-        return this.http.put(this.url + '/' + employee.id, employee)
+    update(employee: any, id: number) {
+        return this.http.put(this.url + '/' + id, employee)
     }
     delete(id: number) {
         return this.http.delete(this.url + '/' + id)
