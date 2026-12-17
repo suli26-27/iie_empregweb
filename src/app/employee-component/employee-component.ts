@@ -87,4 +87,19 @@ export class EmployeeComponent {
   hiddeModal() {
     this.isModalVisible = false
   }
+  editEmployee() {
+    console.log('Szerkesztés ...')
+  }
+  udpateEmployee() {
+    console.log('Módosítás...')
+  }
+  deleteEmployee(id: number) {
+    this.employeeService.delete(id).subscribe({
+      next: (res) => {
+        console.log(res)
+        this.getEmployees()
+      },
+      error: (err) => {},
+    })
+  }
 }

@@ -32,6 +32,18 @@
             <td>{{employee.city}}</td>
             <td>{{employee.salary}}</td>
             <td>{{employee.positionId}}</td>
+            <td>
+                <button class="btn btn-danger"
+                (click)="deleteEmployee(employee.id)">
+                    <i class="bi bi-trash-fill"></i>
+                </button>
+            </td>
+            <td>
+                <button class="btn btn-success"
+                (click)="editEmployee()">
+                    <i class="bi bi-pencil-square"></i>
+                </button>
+            </td>
         </tr>
         }
     </tbody>
