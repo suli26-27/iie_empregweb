@@ -10,7 +10,18 @@ export class EmployeeService {
         return this.http.get(this.url)
     }
 
+    findById(id: number) {
+        return this.http.get(this.url + '/' + id)
+    }
+
     create(employee: any) {
         return this.http.post(this.url, employee)
+    }
+
+    update(employee: any) {
+        return this.http.put(this.url + '/' + employee.id, employee)
+    }
+    delete(id: number) {
+        return this.http.delete(this.url + '/' + id)
     }
 }
